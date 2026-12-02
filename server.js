@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 import dotenv from "dotenv";
 import dns from "node:dns";
 import taskRoutes from "./routes/taskRoutes.js";
+import authRoutes from "./routes/authRoute.js";
 
 dotenv.config();
 
@@ -12,6 +13,8 @@ dns.setServers(["8.8.8.8", "8.8.4.4"]);
 const app = express();
 
 app.use(express.json());
+
+app.use("/api/auth", authRoutes);
 
 const PORT = process.env.PORT || 5000;
 
